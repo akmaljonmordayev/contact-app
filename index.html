@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacts</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <div class="toolbar">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search contact… ( name or phone number )"
+          />
+        </div>
+         <button  class="icon-btn" aria-label="menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+      <div class="form-row">
+        <input
+          id="nameInput"
+          class="input"
+          type="text"
+          placeholder="Contact Name"
+        />
+        <input
+          id="phoneInput"
+          class="input"
+          type="tel"
+          placeholder="Phone Number"
+        />
+        <button id="addBtn" class="primary-btn">Add Contact</button>
+      </div>
+      <ul id="list" class="list">
+        <div class="loader-block">
+          <span class="loader"></span>
+        </div>
+      </ul>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
