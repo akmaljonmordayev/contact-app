@@ -31,6 +31,8 @@ async function getData() {
     }
 }
 getData()
+
+
 function domData(data) {
     list.innerHTML = ""
     data.map((obj) => {
@@ -44,15 +46,13 @@ function domData(data) {
             </div>
             </div>
             <div class="actions">
-            <i class="fa-solid fa-pen-to-square edit"></i>
+            <i onclick="editData(${obj.id})"  class="fa-solid fa-pen-to-square edit"></i>
             <i onclick="deleteData(${obj.id})" class="fa-solid fa-trash delete"></i> 
             </div>
         </li>
         `;
     });
 }
-
-
 
 
 function deleteData(id) {
@@ -64,4 +64,56 @@ function deleteData(id) {
             getData()
         }
     })
+}
+
+
+async function editData(id) {
+    let newName = prompt("new name kiriting")
+    let newNumber = prompt("new number kiriting")
+    try {
+        let res = await fetch(`https://68ce76bd6dc3f350777f0d96.mockapi.io/contacts/users/${id}`, {
+            method: 'PUT',
+            headers: {
+                "Content-type": 'application/json'
+            },
+            body: JSON.stringify({
+                name: newName,
+                number: newNumber
+            })
+        })
+        if (res.ok === true) {
+            alert("successfully edited")
+            getData()
+        }
+    } catch (error) {
+        console.log(error);
+
+    }
+}
+
+async function postData() {
+    try {
+        if (nameInput.value !== "" && phoneInput.value !== "") {
+            let res = await fetch(`http://68ce76bd6dc3f350777f0d96.mockapi.io/contacts/users`, {
+                method: 'POST',
+                headers: {
+                    "Content-type": 'application/json'
+                },
+                body: JSON.stringify({
+                    name: nameInput.value,
+                    number: phoneInput.value
+                })
+            })
+            if (res.ok === true) {
+                alert("successfully posted")
+                getData()
+                nameInput.value = ""
+                phoneInput.value = ""
+            }
+        } else {
+            alert("Iltimos maydonlarni toldiring")
+        }
+    } catch (error) {
+        console.log(error);
+    }
 }
